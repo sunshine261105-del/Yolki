@@ -1,0 +1,323 @@
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ёлки — Лаунж-бар в Казани</title>
+    <!-- Подключаем шрифт для стиля -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0f0a;
+            --neon-green: #39ff14;
+            --gold: #e8b84b;
+            --text-light: #e0e8e0;
+            --card-bg: #141f14;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            background: radial-gradient(circle at center, #132613 0%, #050805 100%);
+        }
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            color: var(--neon-green);
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.5), 0 0 20px rgba(57, 255, 20, 0.3);
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+        .hero p.subtitle {
+            font-size: 1.2rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .hero .address {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: 40px;
+        }
+        .btn {
+            display: inline-block;
+            background: transparent;
+            color: var(--neon-green);
+            border: 2px solid var(--neon-green);
+            padding: 14px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn:hover {
+            background: var(--neon-green);
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.6);
+        }
+        .btn-gold {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+        .btn-gold:hover {
+            background: var(--gold);
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px rgba(232, 184, 75, 0.6);
+        }
+
+        /* Features */
+        .section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            color: var(--gold);
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .feature-card {
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid #1f301f;
+            transition: transform 0.3s;
+        }
+        .feature-card:hover { transform: translateY(-5px); border-color: var(--neon-green); }
+        .feature-icon { font-size: 3rem; margin-bottom: 20px; display: block; }
+        .feature-card h3 { font-size: 1.4rem; color: var(--neon-green); margin-bottom: 10px; }
+        .feature-card p { color: #a0b8a0; font-size: 0.95rem; }
+
+        /* Menu */
+        .menu-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+        }
+        .menu-column {
+            flex: 1;
+            min-width: 300px;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #1f301f;
+        }
+        .menu-column h3 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--gold);
+            border-bottom: 1px solid rgba(232, 184, 75, 0.3);
+            padding-bottom: 10px;
+        }
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #2a3e2a;
+            font-size: 1.05rem;
+        }
+        .menu-item span:last-child { font-weight: 700; color: var(--neon-green); }
+        .menu-item .desc { font-size: 0.8rem; color: #7a8f7a; display: block; }
+
+        /* Reviews */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .review-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #1f301f;
+            position: relative;
+        }
+        .review-stars { color: #f1c40f; margin-bottom: 10px; font-size: 1.2rem; }
+        .review-text { font-style: italic; color: #c0d0c0; margin-bottom: 15px; }
+        .review-author { font-weight: 700; color: var(--gold); font-size: 0.9rem; }
+
+        /* Contacts */
+        .contact-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 16px;
+            border: 1px solid #1f301f;
+            justify-content: center;
+            text-align: center;
+        }
+        .contact-item h4 { color: var(--neon-green); margin-bottom: 10px; font-size: 1.2rem; }
+        .contact-item p { font-size: 1.1rem; }
+        .contact-item a { color: var(--gold); text-decoration: none; font-weight: 700; }
+        .contact-item a:hover { text-decoration: underline; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background: #050805;
+            color: #5a6e5a;
+            font-size: 0.9rem;
+            border-top: 1px solid #1f301f;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3.5rem; }
+            .section { padding: 50px 15px; }
+            .contact-box { padding: 30px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero -->
+    <header class="hero">
+        <h1>ЁЛКИ</h1>
+        <p class="subtitle">Лаунж-бар</p>
+        <p class="address">Казань, ул. Копылова, 1Д</p>
+        <a href="#contact" class="btn">Забронировать</a>
+    </header>
+
+    <!-- Features -->
+    <section class="section" id="features">
+        <h2 class="section-title">Атмосфера</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">💨</span>
+                <h3>Плотный кальян</h3>
+                <p>Дымный и вкусный кальян от мастеров. Попробуйте фирменный микс «Байкал, Кола, Жвачка».</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🎮</span>
+                <h3>Приставка и Настолки</h3>
+                <p>Поиграйте в PlayStation или настольные игры в компании друзей.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">⚽</span>
+                <h3>Трансляции футбола</h3>
+                <p>Смотрите спортивные матчи на больших экранах в уютных кабинках.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">☕</span>
+                <h3>Чай и напитки</h3>
+                <p>Классические и авторские чаи, а также прохладительные напитки.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="section" id="menu">
+        <h2 class="section-title">Меню</h2>
+        <div class="menu-container">
+            <!-- До 16:00 -->
+            <div class="menu-column">
+                <h3>До 16:00</h3>
+                <div class="menu-item"><span>Кальян</span><span>1000 ₽</span></div>
+                <div class="menu-item"><span>Кальян + Классический чай</span><span>1200 ₽</span></div>
+                <div class="menu-item"><span>Кальян + Авторский чай</span><span>1400 ₽</span></div>
+                <div class="menu-item"><span>Премиум кальян на фрукте</span><span>1600 ₽</span></div>
+            </div>
+
+            <!-- После 16:00 -->
+            <div class="menu-column">
+                <h3>После 16:00</h3>
+                <div class="menu-item"><span>Кальян</span><span>1100 ₽</span></div>
+                <div class="menu-item"><span>Кальян на фрукте</span><span>1800 ₽</span></div>
+                <div style="margin: 20px 0; border-top: 1px solid rgba(255,255,255,0.1);"></div>
+                <div class="menu-item"><span>Чай классический <span class="desc">(черный, зеленый, каркаде)</span></span><span>300 ₽</span></div>
+                <div class="menu-item"><span>Чай авторский <span class="desc">(апельсиновый, ягодный, облепиховый с медом)</span></span><span>500 ₽</span></div>
+                <div style="margin: 20px 0; border-top: 1px solid rgba(255,255,255,0.1);"></div>
+                <div class="menu-item"><span>Ассорти орехи и сухофрукты</span><span>400 ₽</span></div>
+                <div class="menu-item"><span>Шоколад <span class="desc">(bounty / twix / snickers)</span></span><span>150 ₽</span></div>
+                <div class="menu-item"><span>Вода газ / без газ</span><span>150 ₽</span></div>
+                <div class="menu-item"><span>Графин воды с лимоном</span><span>Бесплатно</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section" id="reviews">
+        <h2 class="section-title">Отзывы гостей</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">«Шикарный «Байкал, Кола, Жвачка». Рекомендую. Попросите данное сочетание вкусов, приятно будете удивлены»</p>
+                <p class="review-author">— Альберт К.</p>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">«Отличная кальянная, на входе встречает максимально приветливый персонал! Мастер Никита подобрал идеальный вкус!»</p>
+                <p class="review-author">— Альфис Гайис</p>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">«Однозначно лучшее заведение в нашем районе. Кальян дымный, отдельные кабинки, приставка. Рекомендую»</p>
+                <p class="review-author">— Руслан Русланов</p>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★☆</div>
+                <p class="review-text">«Хороший недорогой кальян, приветливый персонал. Единственное, трудно было найти вход — хорошо бы поставить вывески»</p>
+                <p class="review-author">— Константин Б.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts -->
+    <section class="section" id="contact">
+        <h2 class="section-title">Контакты</h2>
+        <div class="contact-box">
+            <div class="contact-item">
+                <h4>Адрес</h4>
+                <p>г. Казань, ул. Копылова, 1Д</p>
+                <a href="https://yandex.ru/maps/org/yolki/88818590272" target="_blank">Построить маршрут →</a>
+            </div>
+            <div class="contact-item">
+                <h4>График работы</h4>
+                <p>Будни: 11:00 – 00:00</p>
+                <p>Выходные: 12:00 – 00:00</p>
+            </div>
+            <div class="contact-item">
+                <h4>Бронирование</h4>
+                <p>Свяжитесь с нами для брони кабинки</p>
+                <a href="tel:+70000000000" class="btn btn-gold" style="padding: 10px 20px; font-size: 0.9rem; margin-top: 10px;">Позвонить</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Лаунж-бар «Ёлки» · Казань, ул. Копылова, 1Д · 18+
+    </footer>
+
+</body>
+</html>
